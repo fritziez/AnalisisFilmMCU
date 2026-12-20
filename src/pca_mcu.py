@@ -68,6 +68,7 @@ plt.xticks(k)
 plt.legend()
 plt.tight_layout()
 plt.savefig("out/scree.png", dpi=200)
+plt.close()
 
 # Peta 2D
 T = h["T"]
@@ -84,3 +85,19 @@ plt.ylabel(f"PC2 ({h['eigen_val'][1]/p:.0%})")
 plt.legend()
 plt.tight_layout()
 plt.savefig("out/peta2d.png", dpi=200)
+plt.close()
+
+## Hubungan Kesuksesan
+for kk in range(3):
+    r_g = np.corrcoef(T[:, kk], df["gross_dunia"])[0,1]
+    r_roi = np.corrcoef(T[:, kk], df["roi"])[0,1]
+    print(f"PC{kk+1}: r(gross) = {r_g:.3f}, r(ROI) = {r_roi:.3f}")
+
+# Uji Sensitivitas
+h_mentah = pca(df, FITUR, standar=False)
+h_noEndgame = pca(df[df["judul"] != "Avengers: Endgame"], FITUR)
+
+cos = lambda a,b: abs(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+print("\nPC1 tanpa standardisasi:", cos(h["V"][:, 0], h_mentah["V"][:, 0]))
+print("PC1 tanpa Endgame:", cos(h["V"][:, 0], h_noEndgame["V"][:, 0]), "\n")
+print(pd.Series(h_mentah["V"][:, 0], index=FITUR).round(3))
