@@ -68,3 +68,19 @@ plt.xticks(k)
 plt.legend()
 plt.tight_layout()
 plt.savefig("out/scree.png", dpi=200)
+
+# Peta 2D
+T = h["T"]
+plt.figure(figsize=(6.5, 5))
+for f in sorted(df["fase"].unique()):
+    m = df["fase"] == f
+    plt.scatter(T[m,0], T[m,1], label=f"Fase {f}", s=30)
+for i,j in enumerate(df["judul"]):
+    plt.annotate(j[:18], (T[i,0], T[i,1]), fontsize=6)
+plt.axhline(0, c="lightgray")
+plt.axvline(0, c="lightgray")
+plt.xlabel(f"PC1 ({h['eigen_val'][0]/p:.0%})")
+plt.ylabel(f"PC2 ({h['eigen_val'][1]/p:.0%})")
+plt.legend()
+plt.tight_layout()
+plt.savefig("out/peta2d.png", dpi=200)
