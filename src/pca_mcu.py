@@ -10,7 +10,7 @@ df["liburan"] = df["bulan_rilis"].between(11,12).astype(int)
 df["roi"] = df["gross_dunia"] / df["budget"]
 df["budget_juta"] = df["budget"] / 1000000
 
-FITUR = ["budget_juta", "durasi", "musim_panas", "liburan", "sekuel", "jumlah_crossover", "tomatometer", "audience_score", "pasca_covid"]
+FITUR = ["budget_juta", "durasi", "musim_panas", "liburan", "sekuel", "jumlah_crossover", "ensemble", "tomatometer", "audience_score", "pasca_covid"]
 
 # Fungsi PCA via SVD
 def pca(df, fitur, standar=True):
