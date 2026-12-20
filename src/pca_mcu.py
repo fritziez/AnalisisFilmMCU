@@ -44,7 +44,7 @@ tabel_eigen = pd.DataFrame({
     "proporsi": h["eigen_val"] / p,
     "kumulatif": h["eta"]
 }).round(3)
-print(tabel_eigen)
+# print(tabel_eigen)
 
 # Tabel Loading
 loading = pd.DataFrame(
@@ -52,7 +52,19 @@ loading = pd.DataFrame(
     index=FITUR,
     columns=["PC1", "PC2", "PC3"]
 ).round(3)
-print(loading)
+# print(loading)
 
 tabel_eigen.to_csv("out/eigen.csv", index=False)
 loading.to_csv("out/loading.csv")
+
+# Scree Plot
+k = np.arange(1, p+1)
+plt.figure(figsize=(5, 3.2))
+plt.plot(k, h["eigen_val"], "o-")
+plt.axhline(1, ls="--", c="gray", label="Kaiser (λ = 1)")
+plt.xlabel("Komponen ke-k")
+plt.ylabel("Nilai Eigen λ")
+plt.xticks(k)
+plt.legend()
+plt.tight_layout()
+plt.savefig("out/scree.png", dpi=200)
