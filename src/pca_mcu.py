@@ -10,7 +10,7 @@ df["liburan"] = df["bulan_rilis"].between(11,12).astype(int)
 df["roi"] = df["gross_dunia"] / df["budget"]
 df["budget_juta"] = df["budget"] / 1000000
 
-FITUR = ["budget_juta", "durasi", "musim_panas", "liburan", "sekuel", "solo_pertama", "jumlah_crossover", "tomatometer", "audience_score", "pasca_covid"]
+FITUR = ["budget_juta", "durasi", "musim_panas", "liburan", "sekuel", "jumlah_crossover", "tomatometer", "audience_score", "pasca_covid"]
 
 # Fungsi PCA via SVD
 def pca(df, fitur, standar=True):
@@ -32,3 +32,22 @@ def pca(df, fitur, standar=True):
     return dict(Z=Z, U=U, E=E, V=V, eigen_val=eigen_val, eta=eta, T=T, n=n, p=p)
 
 h = pca(df, FITUR)
+
+Z, n, p = h["Z"], h["n"], h["p"]
+R = Z.T @ Z / (n - 1) 
+
+tabel_eigen = pd.DataFrame({
+    "PC": [f"PC{k+1}" for k in range(p)],
+    "sigma": h["E"],
+    "lambda": h["eigen_val"],
+    "proporsi": h["eigen_val"] / p,
+    "kumulatif": h["eta"]
+}).round(3)
+print(tabel_eigen)
+
+loading = pd.DataFrame(
+    h["V"][:, :3],
+    index=FITUR,
+    columns=["PC1", "PC2", "PC3"]
+).round(3)
+print(loading)
