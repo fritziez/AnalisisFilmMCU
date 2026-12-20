@@ -36,6 +36,8 @@ h = pca(df, FITUR)
 Z, n, p = h["Z"], h["n"], h["p"]
 R = Z.T @ Z / (n - 1) 
 
+K = 4
+
 # Tabel Nilai Eigen
 tabel_eigen = pd.DataFrame({
     "PC": [f"PC{k+1}" for k in range(p)],
@@ -48,9 +50,9 @@ tabel_eigen = pd.DataFrame({
 
 # Tabel Loading
 loading = pd.DataFrame(
-    h["V"][:, :3],
+    h["V"][:, :K],
     index=FITUR,
-    columns=["PC1", "PC2", "PC3"]
+    columns=["PC1", "PC2", "PC3", "PC4"]
 ).round(3)
 # print(loading)
 
@@ -87,8 +89,8 @@ plt.tight_layout()
 plt.savefig("out/peta2d.png", dpi=200)
 plt.close()
 
-## Hubungan Kesuksesan
-for kk in range(3):
+## Korelasi Kesuksesan
+for kk in range(K):
     r_g = np.corrcoef(T[:, kk], df["gross_dunia"])[0,1]
     r_roi = np.corrcoef(T[:, kk], df["roi"])[0,1]
     print(f"PC{kk+1}: r(gross) = {r_g:.3f}, r(ROI) = {r_roi:.3f}")
