@@ -12,5 +12,23 @@ df["budget_juta"] = df["budget"] / 1000000
 
 FITUR = ["budget_juta", "durasi", "musim_panas", "liburan", "sekuel", "solo_pertama", "jumlah_crossover", "tomatometer", "audience_score", "pasca_covid"]
 
-print(df[FITUR].isna().sum())
-print(df.shape[0])
+# Fungsi PCA via SVD
+def pca(df, fitur, standar=True):
+    X = df[fitur].to_numpy(float)
+    n, p = X.shape
+    Xc = X - X.mean(axis=0)
+    Z = Xc / X.std(axis=0, ddof=1) if standar else Xc
+
+    U, E, Vt = np.linalg.svd(Z, full_matrices=False)
+    V = Vt.T
+
+    idx = np.abs(V).argmax(axis=0)
+    sign = np.sign(V[idx, range(p)])
+    V, U = V * sign, U * sign
+
+    eigen_val = E**2 / (n-1)
+    eta = np.cumsum(eigen_val) / eigen_val.sum()
+    T = Z @ V
+    return dict(Z=Z, U=U, E=E, V=V, eigen_val=eigen_val, eta=eta, T=T, n=n, p=p)
+
+h = pca(df, FITUR)
