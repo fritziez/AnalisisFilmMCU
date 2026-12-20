@@ -36,6 +36,7 @@ h = pca(df, FITUR)
 Z, n, p = h["Z"], h["n"], h["p"]
 R = Z.T @ Z / (n - 1) 
 
+# Tabel Nilai Eigen
 tabel_eigen = pd.DataFrame({
     "PC": [f"PC{k+1}" for k in range(p)],
     "sigma": h["E"],
@@ -45,9 +46,13 @@ tabel_eigen = pd.DataFrame({
 }).round(3)
 print(tabel_eigen)
 
+# Tabel Loading
 loading = pd.DataFrame(
     h["V"][:, :3],
     index=FITUR,
     columns=["PC1", "PC2", "PC3"]
 ).round(3)
 print(loading)
+
+tabel_eigen.to_csv("out/eigen.csv", index=False)
+loading.to_csv("out/loading.csv")
