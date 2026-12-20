@@ -95,6 +95,19 @@ for kk in range(K):
     r_roi = np.corrcoef(T[:, kk], df["roi"])[0,1]
     print(f"PC{kk+1}: r(gross) = {r_g:.3f}, r(ROI) = {r_roi:.3f}")
 
+baris_kor = []
+for kk in range(K):
+    skor = pd.Series(T[:, kk])
+    baris_kor.append({
+        "PC": f"PC{kk+1}",
+        "pearson_gross": skor.corr(df["gross_dunia"]),
+        "spearman_gross": skor.rank().corr(df["gross_dunia"].rank()),
+        "pearson_roi": skor.corr(df["roi"]),
+        "spearman_roi": skor.rank().corr(df["roi"].rank()),
+    })
+korelasi = pd.DataFrame(baris_kor).round(3)
+korelasi.to_csv("out/korelasi.csv", index=False)
+
 # Uji Sensitivitas
 h_mentah = pca(df, FITUR, standar=False)
 h_noEndgame = pca(df[df["judul"] != "Avengers: Endgame"], FITUR)

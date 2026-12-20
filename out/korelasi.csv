@@ -1,0 +1,5 @@
+PC,pearson_gross,spearman_gross,pearson_roi,spearman_roi
+PC1,0.77,0.653,0.404,0.342
+PC2,0.19,0.094,0.312,0.31
+PC3,-0.143,-0.26,-0.252,-0.414
+PC4,-0.15,-0.172,0.047,-0.074
